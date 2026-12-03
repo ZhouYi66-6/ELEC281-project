@@ -1,0 +1,118 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1120" viewBox="0 0 1400 1120">
+<rect width="1400" height="1120" fill="#f8fafc" />
+<style>text{font-family:Arial,sans-serif;fill:#17283e} .title{font-size:30px;font-weight:bold}.sub{font-size:17px;fill:#52647b}.h{font-size:22px;font-weight:bold}.t{font-size:18px}.small{font-size:16px}.wire{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.box{fill:white;stroke:#b8c7d6;stroke-width:2}</style>
+<text x="60" y="57" font-family="sans-serif" fill="#17283e" font-size="30" font-weight="bold">SCANNING ULTRASONIC SONAR</text>
+<text x="60" y="87" font-family="sans-serif" fill="#52647b" font-size="17">Freenove ESP32-S3 FNK0085  |  HC-SR04  |  SG90 positional servo</text>
+<text x="60" y="117" font-family="sans-serif" fill="#a65105" font-size="17">DRAFT - assumed module models; confirm labels and ratings before wiring or powering.</text>
+<rect x="910" y="132" width="420" height="95" rx="12" fill="white" stroke="#b8c7d6" stroke-width="2" />
+<text x="930" y="165" font-family="sans-serif" fill="#17283e" font-size="22" font-weight="bold">EXTERNAL REGULATED 5 V DC</text>
+<text x="930" y="194" font-family="sans-serif" fill="#17283e" font-size="16">1 A minimum; 2 A capacity preferred</text>
+<text x="930" y="216" font-family="sans-serif" fill="#17283e" font-size="16">Match actual servo rating. Not a 9 V supply.</text>
+<polyline points="1210,227 1210,263 1060,263 1060,290" stroke="#d34a41" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="1060" cy="263" r="5" fill="#d34a41" />
+<text x="1075" y="252" font-family="sans-serif" fill="#b63630" font-size="16">EXT_5V</text>
+<polyline points="1280,227 1280,260" stroke="#334155" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1280,260 1280,272" stroke="#334155" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1266,272 1294,272" stroke="#334155" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1271,279 1289,279" stroke="#334155" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1276,286 1284,286" stroke="#334155" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<text x="1150" y="285" font-family="sans-serif" fill="#17283e" font-size="16">COMMON GND</text>
+<rect x="65" y="235" width="390" height="410" rx="12" fill="white" stroke="#b8c7d6" stroke-width="2" />
+<text x="89" y="273" font-family="sans-serif" fill="#17283e" font-size="22" font-weight="bold">U1  FREENOVE ESP32-S3</text>
+<text x="89" y="300" font-family="sans-serif" fill="#17283e" font-size="16">Header GPIO numbers, not pin positions</text>
+<text x="89" y="353" font-family="sans-serif" fill="#17283e" font-size="18">GPIO39  /  TRIG output</text>
+<polyline points="420,348 455,348" stroke="#1f65bd" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<text x="89" y="433" font-family="sans-serif" fill="#17283e" font-size="18">GPIO40  /  ECHO input</text>
+<polyline points="420,428 455,428" stroke="#1f65bd" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<text x="89" y="543" font-family="sans-serif" fill="#17283e" font-size="18">GPIO38  /  SERVO PWM</text>
+<polyline points="420,538 455,538" stroke="#1f65bd" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<text x="89" y="591" font-family="sans-serif" fill="#17283e" font-size="18">GND</text>
+<polyline points="420,586 455,586 475,586 475,660" stroke="#334155" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="475,660 475,672" stroke="#334155" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="461,672 489,672" stroke="#334155" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="466,679 484,679" stroke="#334155" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="471,686 479,686" stroke="#334155" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<text x="89" y="624" font-family="sans-serif" fill="#17283e" font-size="16">USB-UART: power + computer data</text>
+<rect x="950" y="290" width="380" height="235" rx="12" fill="white" stroke="#b8c7d6" stroke-width="2" />
+<text x="970" y="322" font-family="sans-serif" fill="#17283e" font-size="22" font-weight="bold">U2  HC-SR04</text>
+<text x="1075" y="285" font-family="sans-serif" fill="#17283e" font-size="16">VCC</text>
+<polyline points="1060,290 1060,301" stroke="#d34a41" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<text x="980" y="355" font-family="sans-serif" fill="#17283e" font-size="18">TRIG</text>
+<text x="980" y="435" font-family="sans-serif" fill="#17283e" font-size="18">ECHO</text>
+<text x="980" y="497" font-family="sans-serif" fill="#17283e" font-size="18">GND</text>
+<polyline points="455,348 950,348" stroke="#1f65bd" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<text x="540" y="332" font-family="sans-serif" fill="#1f65bd" font-size="16">3.3 V trigger pulse*</text>
+<polyline points="950,428 875,428" stroke="#1f65bd" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="785,428 793,428" stroke="#1f65bd" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="793" y="419" width="74" height="18" fill="white" stroke="#1f65bd" stroke-width="2" />
+<polyline points="867,428 875,428" stroke="#1f65bd" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="785,428 700,428 455,428" stroke="#1f65bd" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="700" cy="428" r="5" fill="#1f65bd" />
+<text x="785" y="397" font-family="sans-serif" fill="#17283e" font-size="16">R1 = 1 kΩ</text>
+<text x="785" y="454" font-family="sans-serif" fill="#17283e" font-size="16">1%</text>
+<polyline points="700,470 700,478" stroke="#1f65bd" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="691" y="478" width="18" height="54" fill="white" stroke="#1f65bd" stroke-width="2" />
+<polyline points="700,532 700,540" stroke="#1f65bd" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="700,428 700,470" stroke="#1f65bd" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="700,540 700,565" stroke="#334155" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="700,565 700,577" stroke="#334155" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="686,577 714,577" stroke="#334155" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="691,584 709,584" stroke="#334155" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="696,591 704,591" stroke="#334155" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<text x="727" y="499" font-family="sans-serif" fill="#17283e" font-size="16">R2 = 1.5 kΩ</text>
+<text x="727" y="522" font-family="sans-serif" fill="#17283e" font-size="16">1%</text>
+<text x="485" y="402" font-family="sans-serif" fill="#1f65bd" font-size="16">~3.0 V at 5.0 V ECHO</text>
+<polyline points="1080,525 1080,550" stroke="#334155" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1080,550 1080,562" stroke="#334155" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1066,562 1094,562" stroke="#334155" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1071,569 1089,569" stroke="#334155" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1076,576 1084,576" stroke="#334155" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<text x="940" y="590" font-family="sans-serif" fill="#b63630" font-size="16">Never connect 5 V ECHO directly to GPIO40.</text>
+<rect x="950" y="645" width="380" height="180" rx="12" fill="white" stroke="#b8c7d6" stroke-width="2" />
+<text x="970" y="680" font-family="sans-serif" fill="#17283e" font-size="22" font-weight="bold">M1  SG90 SERVO</text>
+<text x="980" y="720" font-family="sans-serif" fill="#17283e" font-size="18">Signal / orange or yellow*</text>
+<text x="980" y="765" font-family="sans-serif" fill="#17283e" font-size="18">V+ / red*</text>
+<text x="980" y="803" font-family="sans-serif" fill="#17283e" font-size="18">GND / brown or black*</text>
+<polyline points="455,538 560,538 560,713 950,713" stroke="#8b5cc2" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<text x="585" y="694" font-family="sans-serif" fill="#7950a5" font-size="16">PWM from GPIO38*</text>
+<text x="796" y="618" font-family="sans-serif" fill="#b63630" font-size="16">EXT_5V</text>
+<polyline points="1120,825 1120,845" stroke="#334155" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1120,845 1120,857" stroke="#334155" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1106,857 1134,857" stroke="#334155" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1111,864 1129,864" stroke="#334155" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1116,871 1124,871" stroke="#334155" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<text x="65" y="755" font-family="sans-serif" fill="#17283e" font-size="22" font-weight="bold">POWER SEPARATION</text>
+<text x="65" y="786" font-family="sans-serif" fill="#17283e" font-size="18">ESP32: powered by computer USB.</text>
+<text x="65" y="815" font-family="sans-serif" fill="#17283e" font-size="18">Sensor + servo: external regulated 5 V.</text>
+<text x="65" y="844" font-family="sans-serif" fill="#17283e" font-size="18">Join external supply negative to ESP32 GND.</text>
+<text x="65" y="873" font-family="sans-serif" fill="#b63630" font-size="16">Do not join EXT_5V to board 5V/3V3 or USB 5V.</text>
+<text x="595" y="764" font-family="sans-serif" fill="#17283e" font-size="16">Near servo connector:</text>
+<polyline points="655,802 655,814" stroke="#d34a41" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<text x="583" y="792" font-family="sans-serif" fill="#b63630" font-size="16">EXT_5V</text>
+<polyline points="655,814 815,814" stroke="#d34a41" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="690,814 690,834" stroke="#d34a41" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="780,814 780,834" stroke="#d34a41" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="677,834 703,834" stroke="#334155" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="677,844 703,844" stroke="#334155" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="690,844 690,870" stroke="#334155" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="767,834 793,834" stroke="#334155" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="767,844 793,844" stroke="#334155" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="780,844 780,870" stroke="#334155" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="690,870 780,870" stroke="#334155" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="735,870 735,882" stroke="#334155" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="721,882 749,882" stroke="#334155" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="726,889 744,889" stroke="#334155" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="731,896 739,896" stroke="#334155" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="735" cy="870" r="5" fill="#334155" />
+<text x="667" y="829" font-family="sans-serif" fill="#17283e" font-size="16">+</text>
+<text x="587" y="875" font-family="sans-serif" fill="#17283e" font-size="16">470 µF</text>
+<text x="800" y="850" font-family="sans-serif" fill="#17283e" font-size="16">100 nF</text>
+<text x="586" y="907" font-family="sans-serif" fill="#17283e" font-size="16">Electrolytic: + to 5 V, - to GND; &gt;=10 V rating</text>
+<rect x="60" y="941" width="1270" height="147" rx="12" fill="#e8eef6" />
+<text x="80" y="969" font-family="sans-serif" fill="#17283e" font-size="22" font-weight="bold">BUILD NOTES</text>
+<text x="80" y="997" font-family="sans-serif" fill="#17283e" font-size="16">All ground symbols are the same electrical net. EXT_5V labels are the same external +5 V net.</text>
+<text x="80" y="1023" font-family="sans-serif" fill="#17283e" font-size="16">* Verify module pin labels and servo wire colours. Check 3.3 V TRIG/PWM compatibility; use a buffer if needed.</text>
+<text x="80" y="1049" font-family="sans-serif" fill="#17283e" font-size="16">Disconnect power before wiring. Camera disconnected; remove old matrix/mic/button wiring for this prototype.</text>
+<text x="80" y="1075" font-family="sans-serif" fill="#17283e" font-size="16">R1/R2 divider: V_GPIO = V_ECHO × 1.5 / (1 + 1.5). Supply capacity and decoupling require bench verification.</text>
+<path d="M 950 758 H 870 V 721 C 858 721 858 705 870 705 V 630" fill="none" stroke="#d34a41" stroke-width="3" /></svg>

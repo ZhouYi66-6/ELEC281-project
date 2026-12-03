@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="860" viewBox="0 0 1300 860"><rect width="1300" height="860" fill="#f8fafc"/>
+<text x="45" y="48" font-family="Arial,sans-serif" font-size="30" fill="#1e293b">UNO R4 WiFi - HC-SR04 + SG90 Wiring Draft</text>
+<text x="45" y="79" font-family="Arial,sans-serif" font-size="17" fill="#1e293b">New controller choice, 2026-12-03. Connection diagram; not physical header positions.</text>
+<rect x="65" y="150" width="330" height="430" rx="10" fill="white" stroke="#94a3b8" stroke-width="2"/>
+<text x="83" y="185" font-family="Arial,sans-serif" font-size="23" fill="#1e293b">Arduino UNO R4 WiFi</text>
+<text x="85" y="220" font-family="Arial,sans-serif" font-size="18" fill="#1e293b">D7  / TRIG output</text>
+<text x="85" y="300" font-family="Arial,sans-serif" font-size="18" fill="#1e293b">D8  / ECHO input</text>
+<text x="85" y="460" font-family="Arial,sans-serif" font-size="18" fill="#1e293b">D9  / Servo signal</text>
+<text x="85" y="535" font-family="Arial,sans-serif" font-size="18" fill="#1e293b">GND</text>
+<rect x="885" y="150" width="350" height="215" rx="10" fill="white" stroke="#94a3b8" stroke-width="2"/>
+<text x="903" y="185" font-family="Arial,sans-serif" font-size="23" fill="#1e293b">HC-SR04</text>
+<text x="905" y="220" font-family="Arial,sans-serif" font-size="18" fill="#1e293b">TRIG</text>
+<text x="905" y="300" font-family="Arial,sans-serif" font-size="18" fill="#1e293b">ECHO</text>
+<text x="1080" y="200" font-family="Arial,sans-serif" font-size="17" fill="#c24138">VCC: EXT_5V</text>
+<text x="1080" y="332" font-family="Arial,sans-serif" font-size="17" fill="#1e293b">GND</text>
+<polyline points="395,214 885,214" fill="none" stroke="#2563eb" stroke-width="3"/>
+<polyline points="395,294 885,294" fill="none" stroke="#15915a" stroke-width="3"/>
+<text x="460" y="195" font-family="Arial,sans-serif" font-size="17" fill="#2563eb">5 V logic trigger</text>
+<text x="460" y="277" font-family="Arial,sans-serif" font-size="17" fill="#15915a">Direct ECHO to D8 - no divider</text>
+<polyline points="1170,150 1170,115" fill="none" stroke="#c24138" stroke-width="3"/>
+<text x="1065" y="107" font-family="Arial,sans-serif" font-size="17" fill="#c24138">EXT_5V</text>
+<polyline points="1170,365 1170,385" fill="none" stroke="#334155" stroke-width="3"/>
+<polyline points="1170,385 1170,397" fill="none" stroke="#334155" stroke-width="3"/>
+<polyline points="1155,397 1185,397" fill="none" stroke="#334155" stroke-width="3"/>
+<polyline points="1161,405 1179,405" fill="none" stroke="#334155" stroke-width="3"/>
+<polyline points="1166,413 1174,413" fill="none" stroke="#334155" stroke-width="3"/>
+<rect x="885" y="455" width="350" height="195" rx="10" fill="white" stroke="#94a3b8" stroke-width="2"/>
+<text x="903" y="490" font-family="Arial,sans-serif" font-size="23" fill="#1e293b">SG90-labelled servo</text>
+<text x="905" y="515" font-family="Arial,sans-serif" font-size="18" fill="#1e293b">Signal: yellow*</text>
+<text x="905" y="566" font-family="Arial,sans-serif" font-size="18" fill="#1e293b">Power: red*</text>
+<text x="905" y="617" font-family="Arial,sans-serif" font-size="18" fill="#1e293b">Ground: brown*</text>
+<polyline points="395,454 550,454 550,509 885,509" fill="none" stroke="#d4770c" stroke-width="3"/>
+<polyline points="770,560 885,560" fill="none" stroke="#c24138" stroke-width="3"/>
+<text x="660" y="552" font-family="Arial,sans-serif" font-size="17" fill="#c24138">EXT_5V</text>
+<polyline points="800,611 885,611" fill="none" stroke="#334155" stroke-width="3"/>
+<polyline points="800,611 800,623" fill="none" stroke="#334155" stroke-width="3"/>
+<polyline points="785,623 815,623" fill="none" stroke="#334155" stroke-width="3"/>
+<polyline points="791,631 809,631" fill="none" stroke="#334155" stroke-width="3"/>
+<polyline points="796,639 804,639" fill="none" stroke="#334155" stroke-width="3"/>
+<polyline points="395,529 440,529 440,574" fill="none" stroke="#334155" stroke-width="3"/>
+<polyline points="440,574 440,586" fill="none" stroke="#334155" stroke-width="3"/>
+<polyline points="425,586 455,586" fill="none" stroke="#334155" stroke-width="3"/>
+<polyline points="431,594 449,594" fill="none" stroke="#334155" stroke-width="3"/>
+<polyline points="436,602 444,602" fill="none" stroke="#334155" stroke-width="3"/>
+<rect x="65" y="640" width="520" height="130" rx="10" fill="white" stroke="#94a3b8" stroke-width="2"/>
+<text x="83" y="675" font-family="Arial,sans-serif" font-size="23" fill="#1e293b">Power and connection rules</text>
+<text x="85" y="699" font-family="Arial,sans-serif" font-size="17" fill="#1e293b">UNO: computer USB-C for power and data.</text>
+<text x="85" y="727" font-family="Arial,sans-serif" font-size="17" fill="#1e293b">BreadVolt: select 5V; power sensor + servo.</text>
+<text x="85" y="754" font-family="Arial,sans-serif" font-size="17" fill="#1e293b">Connect BreadVolt GND to UNO GND.</text>
+<rect x="650" y="690" width="585" height="80" rx="10" fill="white" stroke="#94a3b8" stroke-width="2"/>
+<text x="668" y="725" font-family="Arial,sans-serif" font-size="23" fill="#1e293b">Supply check before connection</text>
+<text x="670" y="751" font-family="Arial,sans-serif" font-size="17" fill="#1e293b">Check output voltage and servo behaviour under load.</text>
+<text x="65" y="809" font-family="Arial,sans-serif" font-size="18" fill="#b43d32">External +5V must NOT join UNO 5V, 3V3 or VIN in this USB-powered arrangement.</text>
+<text x="65" y="839" font-family="Arial,sans-serif" font-size="17" fill="#1e293b">* Confirm wire labels. Power OFF before wiring. Old ESP32 drawings are not the current design.</text>
+</svg>

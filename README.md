@@ -1,61 +1,123 @@
-# ELEC281 Ultrasonic Sonar / 超声波扫描项目
+# ELEC281 Scanning Ultrasonic Sonar
 
-A simple personal project log for Mini-Challenge 3. / 用来记录我的设计、学习和实验。
+Personal project notes for Mini-Challenge 3. Last updated: 3 December 2026.
 
-GitHub: https://github.com/ZhouYi66-6/ELEC281-project
+Status: design and planning. Component photographs have been reviewed and wiring drafts prepared. No radar firmware, physical measurements or integrated hardware tests have been completed in the work recorded here.
 
-Current status: design draft; radar hardware and firmware have not been tested in the recorded work.
-当前阶段：设计草稿。已记录的工作尚未包含雷达实物测试或雷达固件。
+## Start here
 
-## Where to look / 看哪里
+- [Project log](LOG.md): dated work, findings, evidence and next steps.
+- [Current physical wiring guide](hardware/uno-r4-physical-wiring.png) ([PDF](hardware/uno-r4-physical-wiring.pdf)).
+- [Current connection schematic](hardware/uno-r4-wifi-wiring.svg).
 
-- [LOG.md](LOG.md): dated progress, questions and next steps / 按日期记录进度、问题和下一步。
-- [Wiring illustration](hardware/physical-wiring-verified.png): draft component connections / 实物外观接线示意草稿。
-- [Schematic PDF](hardware/ultrasonic-sonar-wiring.pdf): draft electrical connections / 原理连接图草稿。
+Only two main documents are needed: this overview and LOG.md. Diagrams stay in hardware/.
 
-The `hardware` folder contains the existing illustrations and their generating scripts. There is no need to read every file: start with the two links above.
-`hardware` 保存已有图纸和生成脚本。无需逐个查看，先看上面两个图纸链接即可。
+## Purpose and requirements
 
-## What we are building / 要做什么
+Build a tabletop scanner that measures nearby objects, associates measurements with direction, and displays approximate positions. The display should update when objects appear, move or disappear, and represent actual measurements rather than a simulated animation.
 
-Servo points sensor -> ultrasonic distance measurement -> ESP32 associates angle, distance and time -> USB serial -> computer display.
-舵机改变方向 → 超声波测距 → ESP32 关联角度、距离与时间 → USB 串口 → 电脑显示。
+The project uses sound, so it is sonar rather than radio-wave radar. It is an educational prototype, not a safety-critical obstacle detector.
 
-Core requirements: real measurements, correct angle association, meaningful display updates, testing evidence, and an explanation of limitations. Include a useful simulation/modelling activity. Phone integration is optional.
-核心要求：真实测量、方向对应、合理更新、测试证据及局限说明；包含有价值的仿真/建模。手机扩展可选。
+The work should follow CDIO, include a useful simulation/modelling activity, and retain test evidence and individual reflections. A computer display satisfies the core requirement; phone integration is optional. By Session 6 the team should demonstrate the prototype and explain its operation, testing, modelling and limitations.
 
-## Hardware / 硬件
+Provisional targets previously discussed were approximately 120 degrees coverage, flat-target tests at 20-100 cm, distance error within 5 cm, and a one-way scan within 5 seconds. These are proposed targets, not assignment-mandated specifications or achieved results. Revise them after initial testing.
 
-- Confirmed board: Freenove ESP32-S3-WROOM N8R8, FNK0085.
-- Assumed sensor: HC-SR04 — actual model not yet confirmed.
-- Assumed positional servo: SG90 — actual model not yet confirmed.
-- External regulated supply and mechanical mount: to confirm.
+## High-level design
 
-已确认开发板；传感器、舵机、电源与支架仍需核实。
+Servo changes sensor direction -> ultrasonic measurement -> UNO associates angle, distance, time and status -> USB serial -> computer display.
 
-Proposed signals (not hardware-validated): GPIO39 TRIG; GPIO40 divided ECHO; GPIO38 servo PWM.
-ECHO divider: sensor ECHO -> 1kΩ -> J -> GPIO40; J -> 1.5kΩ -> GND.
-External regulated 5V powers sensor and servo; all grounds common; ESP32 powered by USB.
-Do not connect raw 5V ECHO to GPIO or join external +5V to board 5V/3V3 in this arrangement.
+Start with USB serial because it simplifies debugging and data recording. Consider phone/Wi-Fi features only after the core scanner is reliable. The main trade-off is angular detail versus scan duration. Echoes come from a beam, not necessarily from the exact pointing direction; observations across a sweep are acquired at different times.
 
-图纸中的 `verified` 仅指图形连线经过检查，不代表经过实物测试；不是精确排针位置或面包板孔位图。确认型号及电气兼容性后再接线通电。
-The word `verified` in the illustration filename refers to a drawing check, not hardware validation. Follow actual module labels, not illustrated board pin locations.
+## Hardware design
 
-## Next / 下一步
+The selected controller is now the Arduino UNO R4 WiFi from the kit, replacing the earlier standalone ESP32 proposal. Its main controller is the Renesas RA4M1; the onboard ESP32 connectivity coprocessor is not separately programmed in this plan.
 
-1. Confirm sensor, servo and supply models / 确认器件与电源型号。
-2. Test stationary distance against a ruler / 固定测距并与尺子比较。
-3. Test servo separately / 单独测试舵机。
-4. Integrate scanning, serial data and display / 整合扫描、串口与显示。
-5. Model data expiry and test actual behaviour / 建模数据过期规则并实测。
+| Item | Evidence / status |
+| --- | --- |
+| Arduino UNO R4 WiFi | Identified in supplied kit photographs; selected for this design |
+| HC-SR04 | Model and VCC/Trig/Echo/Gnd markings visible |
+| SG90 Micro Servo 9g | Label visible; yellow/red/brown wires; operation and supply compatibility still to test |
+| SunFounder BreadVolt | Identified; selectable 3.3V/5V; official 5V rating is 1.5A |
+| Breadboard and jumpers | Available in photographed kit |
+| Resistors | 1k and 2k values visible; previous ESP32 divider is not used in the UNO design |
+| Capacitors | 104-marked 100nF parts visible; 470uF availability not confirmed |
+| Sensor mount | Still to design and verify |
 
-Do not treat a missing echo as an empty/safe area. This is an educational prototype, not a safety device.
-无回波不代表区域安全；这是教学原型，不是安全设备。
+| Signal | Planned connection |
+| --- | --- |
+| HC-SR04 TRIG | UNO D7 |
+| HC-SR04 ECHO | UNO D8 directly |
+| Servo signal | UNO D9 |
+| Sensor VCC and servo power | BreadVolt regulated 5V output, subject to checking actual ratings |
+| Ground | Common between UNO, BreadVolt, sensor and servo |
+| UNO power and data | Computer USB-C |
 
-## How to update / 怎么更新
+The UNO's main digital headers use 5V logic, so the previous ESP32 ECHO voltage divider is unnecessary. This does not apply to the board's 3.3V Qwiic or ESP32 headers.
 
-After a session, add one entry to LOG.md: what was done, what was found, evidence, and the next step. Write “not tested” if no measurement was made. Add individual photos/data only as they become available.
-每次课后在 LOG.md 增加一段：做了什么、发现什么、证据、下一步。没有测试就写“未测试”，有了照片和数据再添加。
+In this separate-supply arrangement, do not join BreadVolt +5V to UNO 5V, 3V3 or VIN. Never power the servo from D9. Set the relevant BreadVolt rail jumper to 5V and verify output voltage and polarity before connecting components.
 
-Prepared with ChatGPT/Codex assistance from the project discussion. Initial historical notes were reconstructed on 2026-12-03 and require the student's review. Do not imply hardware results or personal contributions that have not been verified.
-由 ChatGPT/Codex 辅助整理；历史记录于 2026-12-03 根据已有讨论追记，需本人核对，不代表已证实的硬件结果或个人贡献。
+### Power integrity and drawing limitations
+
+The current physical guide shows basic connections, not a complete validated power design. Capacitors were omitted from that drawing because bulk-capacitor availability was unconfirmed, not because the UNO eliminates their purpose.
+
+Retain local decoupling in the design: consider 100nF near module supply connections and provision for bulk capacitance near the servo. A previously proposed 470uF electrolytic is a candidate, not a tested requirement. Select the final arrangement after inspecting available parts and measuring supply behaviour during servo movement. Capacitors connect across supply and ground, not to the signal; observe electrolytic polarity.
+
+The guide suggests breadboard positions, but verify printed pin labels, strip continuity and split power rails on the actual assembly. BreadVolt output-terminal callouts show electrical connections, not exact underside contact positions. A secure mount and adequate cable clearance remain to be designed.
+
+All earlier ESP32 diagrams in hardware/ are historical only and must not be used for the UNO. The word `verified` in an old filename refers to checking the drawing, not successful hardware testing. Two incorrect AI-generated previews were rejected and are not current wiring references.
+
+## Software design
+
+| Module | Responsibility |
+| --- | --- |
+| Servo control | Convert commanded angles to position-control pulses |
+| Ultrasonic measurement | Trigger the sensor, measure ECHO and enforce a timeout |
+| Scan controller | Schedule angle changes, settling, measurements and scan reversal |
+| Serial communication | Send consistently formatted measurement records |
+| Computer visualisation | Parse data, plot detections, age points and indicate connection status |
+
+Proposed state sequence:
+
+Initialise -> command angle -> wait for settling -> trigger -> receive echo or timeout -> validate and transmit -> choose next angle -> repeat.
+
+Proposed record format:
+
+```text
+timestamp_ms,scan_id,angle_deg,distance_cm,status
+```
+
+Associate readings with the angle used for that measurement. Without independent position feedback, this is the commanded angle, not a verified physical direction. Use bounded measurement waits and respect the sensor's trigger interval. Do not substitute zero distance for invalid readings. Distinguish valid data, missing echoes, measurement errors and stale data. Assess filtering against both stability and response delay.
+
+## Modelling and test plan
+
+1. Feed simulated stationary, moving, disappearing and delayed detections to the display; compare expiry rules.
+2. Estimate scan time from the number of measurement positions, settling, measurement timing and overhead; compare with hardware later.
+3. Test stationary ranging against a ruler, recording repeated error and valid-reading rate.
+4. Test servo travel and settling separately, then build a stable mount.
+5. Integrate angle/range output before adding graphics.
+6. Evaluate direction, target movement/removal, different surfaces, scan strategies, continuous operation and first-time user understanding.
+
+Modelling has been planned, not completed. Simulation cannot establish physical sensor accuracy.
+
+## Users, accessibility and responsible use
+
+Intended users are students and demonstrators; stakeholders include lecturers, technicians and nearby people. Avoid assuming technical expertise, colour vision, dexterity, internet access or smartphone ownership. Use clear controls, numerical distances and text status rather than colour alone; retain a USB-based core system.
+
+The main identified risk is misleading information: no echo must not mean 'area safe'. Proposed requirement: timestamp detections and remove or explicitly mark them stale after one complete scan cycle without valid updates. Define the cycle/expiry time during implementation and verify removal, timeout and disconnection behaviour.
+
+## Next practical steps
+
+1. Check the actual UNO, servo and BreadVolt supply ratings; measure the selected rail.
+2. Resolve decoupling and mounting details.
+3. Implement stationary ranging before integrating servo movement.
+4. Record real measurements in LOG.md, clearly distinguishing plans, simulation and hardware results.
+
+## References and attribution
+
+- [Arduino UNO R4 WiFi specifications](https://docs.arduino.cc/hardware/uno-r4-wifi/)
+- [Official UNO R4 WiFi pinout](https://docs.arduino.cc/resources/pinouts/ABX00087-full-pinout.pdf)
+- [HC-SR04 datasheet](https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf)
+- [BreadVolt documentation](https://docs.sunfounder.com/projects/breadvolt/en/latest/hardware_introduction.html)
+- [TowerPro SG90 information](https://towerpro.com.tw/product/sg90-analog/)
+
+Prepared with ChatGPT/Codex assistance from the project discussion and supplied component photos. Historical notes were reconstructed on 3 December 2026 and require student review. They are not independent evidence of individual practical contributions. Original assignment and full photo archive are not uploaded here.

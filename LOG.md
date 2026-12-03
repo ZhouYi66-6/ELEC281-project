@@ -2,6 +2,17 @@
 
 Initial historical entries were reconstructed on 3 December 2026 from the recorded project discussion. They describe design work, not completed hardware experiments. Correct them if actual team progress differs.
 
+## 2026-12-03 - Add the Conceive stage
+
+What was done:
+- Added [CONCEIVE.md](CONCEIVE.md) in English, covering purpose, users and stakeholders, scope, assumptions, accessibility, constraints and responsible use.
+- Set out proposed requirements with planned verification methods, separating provisional numerical targets from measured results.
+- Linked the new document from the project overview while keeping the repository structure simple.
+
+Findings and next steps:
+- Data freshness and missing-echo handling are part of the initial requirements, not optional display details.
+- Team review of the criteria and course deliverables is still needed. No hardware testing or firmware progress is claimed by this entry.
+
 ## 2026-12-03 - Review the design and prepare an English progress update
 
 What was done:

@@ -6,11 +6,12 @@ Status: design and planning. Component photographs have been reviewed and wiring
 
 ## Start here
 
+- [Conceive](CONCEIVE.md): purpose, stakeholders, scope, requirements and success criteria.
 - [Project log](LOG.md): dated work, findings, evidence and next steps.
 - [Current physical wiring guide](hardware/uno-r4-physical-wiring.png) ([PDF](hardware/uno-r4-physical-wiring.pdf)).
 - [Current connection schematic](hardware/uno-r4-wifi-wiring.svg).
 
-Only two main documents are needed: this overview and LOG.md. Diagrams stay in hardware/.
+Keep the structure simple: CONCEIVE.md explains the project needs, this overview records the current design, and LOG.md tracks progress. Diagrams stay in hardware/.
 
 ## Purpose and requirements
 

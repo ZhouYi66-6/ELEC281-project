@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ELEC281 Sonar</title>
+<style>
+  :root { color-scheme:dark; font:16px/1.5 system-ui,sans-serif; background:#0c1723; color:#eef5fc }
+  * { box-sizing:border-box } body { max-width:1120px; margin:auto; padding:24px }
+  h1 { font-size:1.8rem; margin:0 } h2 { font-size:1.05rem; margin:0 0 12px }
+  p { margin:8px 0 16px } .muted { color:#b8c8d8 } .row { display:flex; flex-wrap:wrap; gap:12px; align-items:center }
+  .panel { background:#142335; border:1px solid #30465d; border-radius:14px; padding:20px; margin:16px 0 }
+  #source { border-left:5px solid #ffcf6e; background:#302b21; padding:12px 16px; margin:18px 0; white-space:pre-line }
+  button,select { font:inherit; padding:9px 15px; border:1px solid #90abc5; border-radius:8px; background:#213b54; color:#fff }
+  button { cursor:pointer } button:disabled { opacity:.45; cursor:default } button:hover:enabled { background:#31526f }
+  button:focus-visible,select:focus-visible,input:focus-visible { outline:3px solid #ffcf6e; outline-offset:3px }
+  #stop { background:#71342f } #command { min-height:24px; margin:12px 0 0 }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:20px }
+  .stat span { display:block; color:#b8c8d8; font-size:.85rem } .stat output { font-size:1.2rem }
+  canvas { width:100%; display:block; aspect-ratio:2/1.12; margin-top:20px }
+  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums }
+  th,td { text-align:left; padding:9px 8px; border-bottom:1px solid #30465d } th { color:#b8c8d8; font-weight:400 }
+  .table-wrap { overflow-x:auto } #state { font-size:1.1rem } .small { font-size:.9rem }
+  @media(max-width:600px) { body { padding:12px } .panel { padding:14px } .stats { grid-template-columns:repeat(2,1fr) } }
+</style>
+</head>
+<body>
+<h1>ELEC281 Scanning Sonar</h1>
+<p class="muted">Distance and direction from a rotating ultrasonic sensor</p>
+<div id="source" role="status">Connecting to the local viewer…</div>
+<section class="panel" aria-label="Scanner controls">
+  <div class="row">
+    <button id="scan" disabled>Start scan · 30–150°</button>
+    <button id="range" disabled>Stationary · 90°</button>
+    <button id="stop" disabled>Stop</button>
+  </div>
+  <p class="small muted">Starting either measurement mode moves the servo. Check the mount and cable clearance first. Stop ends measurements and servo pulses; it does not disconnect power.</p>
+  <p id="command" role="status"></p>
+  <div class="stats">
+    <div class="stat"><span>Data status</span><output id="state">Waiting</output></div>
+    <div class="stat"><span>Mode</span><output id="mode">—</output></div>
+    <div class="stat"><span>Servo command</span><output id="angle">—</output></div>
+    <div class="stat"><span>Latest distance</span><output id="distance">—</output></div>
+  </div>
+  <p class="small muted" id="detail">No data yet.</p>
+</section>
+<section class="panel" aria-label="Detection plot">
+  <div class="row">
+    <label>Display range <select id="range-limit"><option value="100">100 cm</option><option value="200" selected>200 cm</option><option value="400">400 cm</option></select></label>
+    <label><input id="mirror" type="checkbox"> Mirror display</label>
+  </div>
+  <canvas id="radar" role="img" aria-label="Sonar detections by commanded servo angle and distance. Recent numerical readings are listed below."></canvas>
+  <p class="small muted">90° is shown ahead; 30° is on the right unless mirrored. Physical orientation and servo angles require calibration. Points show approximate beam detections, not object outlines.</p>
+</section>
+<section class="panel">
+  <h2>Recent measurements</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Board time (ms)</th><th>Cycle</th><th>Command (°)</th><th>Distance (cm)</th><th>Status</th></tr></thead>
+    <tbody id="readings"><tr><td colspan="5">No measurements received.</td></tr></tbody>
+  </table></div>
+  <p id="counts" class="small muted"></p>
+</section>
+<p class="small muted">Educational prototype. No echo does not mean an area is clear. This page shows generated data only when explicitly labelled SIMULATION.</p>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const canvas = el('radar');
+const ctx = canvas.getContext('2d');
+let state = null;
+let pendingCommand = null;
+let commandSentAt = 0;
+let pollFailed = false;
+let lastPollAt = 0;
+
+function draw() {
+  const ratio = window.devicePixelRatio || 1;
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
+  canvas.width = Math.round(width * ratio);
+  canvas.height = Math.round(height * ratio);
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  const cx = width / 2, cy = height - 34, radius = Math.min(width / 2 - 38, height - 60);
+  const max = Number(el('range-limit').value);
+  const mirror = el('mirror').checked ? -1 : 1;
+  const xy = (angle, distance) => {
+    const theta = angle * Math.PI / 180;
+    return [cx + mirror * Math.cos(theta) * radius * distance / max,
+            cy - Math.sin(theta) * radius * distance / max];
+  };
+  ctx.clearRect(0, 0, width, height);
+  ctx.font = '12px system-ui';
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = '#38536b';
+  for (let i = 1; i <= 4; i++) {
+    ctx.beginPath(); ctx.arc(cx, cy, radius * i / 4, Math.PI, 2 * Math.PI); ctx.stroke();
+    ctx.fillStyle = '#b8c8d8'; ctx.fillText(`${max * i / 4} cm`, cx + 6, cy - radius * i / 4 + 15);
+  }
+  for (const angle of [0,30,60,90,120,150,180]) {
+    const [x,y] = xy(angle, max);
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(x,y); ctx.stroke();
+    ctx.fillStyle = '#b8c8d8'; ctx.textAlign = 'center';
+    ctx.fillText(`${angle}°`, x, y - 10);
+  }
+  ctx.textAlign = 'left';
+  // Never retain live graphics after the local server becomes unavailable.
+  if (state && !pollFailed && state.status === 'LIVE') {
+    if (state.latest) {
+      const [x,y] = xy(state.latest.angle_deg, max);
+      ctx.strokeStyle = '#7dd8ed'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(x,y); ctx.stroke();
+    }
+    for (const point of state.points) {
+      if (point.distance_cm > max) continue;
+      const [x,y] = xy(point.angle_deg, point.distance_cm);
+      ctx.fillStyle = '#ffcf6e';
+      ctx.beginPath(); ctx.arc(x,y,5,0,Math.PI*2); ctx.fill();
+    }
+  }
+  ctx.fillStyle = '#eef5fc'; ctx.textAlign = 'center'; ctx.fillText('Sensor',cx,cy+25); ctx.textAlign='left';
+}
+
+function render(data) {
+  state = data;
+  el('source').textContent = data.source === 'SIMULATION'
+    ? 'SIMULATION — GENERATED DATA\nMoving target, followed by an eight-second disappearance. This is not a hardware test.'
+    : `HARDWARE — USB SERIAL\n${data.message}`;
+  el('state').textContent = data.status;
+  el('mode').textContent = data.mode;
+  el('angle').textContent = data.latest ? `${data.latest.angle_deg}°` : '—';
+  el('distance').textContent = data.latest
+    ? (data.latest.status === 'VALID' ? `${data.latest.distance_cm.toFixed(1)} cm` : data.latest.status.replaceAll('_',' ')) : '—';
+  el('detail').textContent = `Last measurement: ${data.age_s === null ? 'none' : data.age_s.toFixed(1) + ' s ago'}. Point expiry: ${data.ttl_s} s. Invalid updates remove the previous point at that angle.`;
+  const connected = data.status !== 'DISCONNECTED';
+  for (const id of ['scan','range','stop']) el(id).disabled = !connected;
+  if (pendingCommand && data.mode === pendingCommand) {
+    el('command').textContent = `${pendingCommand} acknowledged by ${data.source === 'SIMULATION' ? 'the simulator' : 'the board'}.`;
+    pendingCommand = null;
+  } else if (pendingCommand && Date.now() - commandSentAt > 3000) {
+    el('command').textContent = 'No acknowledgement. Check the connection before sending another movement command.';
+    pendingCommand = null;
+  }
+  const body = el('readings'); body.replaceChildren();
+  if (!data.recent.length) {
+    const row = body.insertRow(); const cell = row.insertCell(); cell.colSpan = 5; cell.textContent = 'No measurements in this session.';
+  }
+  for (const reading of data.recent) {
+    const row = body.insertRow();
+    for (const value of [reading.timestamp_ms,reading.scan_id,reading.angle_deg,
+                         reading.distance_cm === null ? '—' : reading.distance_cm.toFixed(1),reading.status]) {
+      row.insertCell().textContent = value;
+    }
+  }
+  el('counts').textContent = `${data.total} accepted readings · ${data.valid} valid · ${data.malformed} malformed. Recent rows are history; only LIVE points are plotted.`;
+  draw();
+}
+
+async function send(command) {
+  try {
+    const response = await fetch('/api/command',{method:'POST',headers:{'Content-Type':'text/plain'},body:command,signal:AbortSignal.timeout(2000)});
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error);
+    pendingCommand = command; commandSentAt = Date.now();
+    el('command').textContent = result.message;
+  } catch (error) { el('command').textContent = `Command failed: ${error.message}`; }
+}
+
+async function poll() {
+  try {
+    const response = await fetch('/api/state',{cache:'no-store',signal:AbortSignal.timeout(1500)});
+    if (!response.ok) throw new Error('Local server unavailable');
+    const data = await response.json();
+    pollFailed = false; lastPollAt = Date.now(); render(data);
+  } catch (_error) {
+    pollFailed = true;
+    el('state').textContent = 'VIEWER DISCONNECTED';
+    el('angle').textContent = el('distance').textContent = '—';
+    for (const id of ['scan','range','stop']) el(id).disabled = true;
+    draw();
+  } finally { setTimeout(poll,200); }
+}
+
+el('scan').onclick = () => send('SCAN');
+el('range').onclick = () => send('RANGE');
+el('stop').onclick = () => send('STOP');
+el('range-limit').onchange = draw;
+el('mirror').onchange = draw;
+window.addEventListener('resize',draw);
+document.addEventListener('visibilitychange',()=>{
+  if (Date.now()-lastPollAt > 2000) { pollFailed=true; draw(); }
+});
+draw(); poll();
+</script>
+</body>
+</html>

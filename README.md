@@ -1,17 +1,18 @@
 # ELEC281 Scanning Ultrasonic Sonar
 
-Personal project notes for Mini-Challenge 3. Last updated: 3 December 2026.
+Personal project notes for Mini-Challenge 3. Last updated: 4 December 2026.
 
-Status: design and planning. Component photographs have been reviewed and wiring drafts prepared. No radar firmware, physical measurements or integrated hardware tests have been completed in the work recorded here.
+Status: first firmware uploaded to the identified UNO R4 WiFi on 4 December 2026. Its STOP acknowledgement and CSV header were received. A local computer viewer supports hardware data, simulation and CSV recording. Physical ranging, servo travel, supply checks and integrated scanning remain to be tested.
 
 ## Start here
 
 - [Conceive](CONCEIVE.md): purpose, stakeholders, scope, requirements and success criteria.
+- [Code guide](CODE_GUIDE.md): simulation, Arduino build/upload, live display and measurement recording.
 - [Project log](LOG.md): dated work, findings, evidence and next steps.
 - [Current physical wiring guide](hardware/uno-r4-physical-wiring.png) ([PDF](hardware/uno-r4-physical-wiring.pdf)).
 - [Current connection schematic](hardware/uno-r4-wifi-wiring.svg).
 
-Keep the structure simple: CONCEIVE.md explains the project needs, this overview records the current design, and LOG.md tracks progress. Diagrams stay in hardware/.
+CONCEIVE.md explains the project needs, this overview records the design, CODE_GUIDE.md explains how to run the code, and LOG.md tracks progress. Diagrams stay in hardware/; firmware/ and computer/ contain the two software parts.
 
 ## Purpose and requirements
 
@@ -77,11 +78,11 @@ All earlier ESP32 diagrams in hardware/ are historical only and must not be used
 | Serial communication | Send consistently formatted measurement records |
 | Computer visualisation | Parse data, plot detections, age points and indicate connection status |
 
-Proposed state sequence:
+Implemented state sequence:
 
-Initialise -> command angle -> wait for settling -> trigger -> receive echo or timeout -> validate and transmit -> choose next angle -> repeat.
+Initialise in IDLE -> receive SCAN or RANGE -> command angle -> wait for settling -> trigger -> receive echo or timeout -> validate and transmit -> choose next angle -> repeat. STOP returns to IDLE and detaches servo pulses.
 
-Proposed record format:
+Record format:
 
 ```text
 timestamp_ms,scan_id,angle_deg,distance_cm,status
@@ -98,7 +99,7 @@ Associate readings with the angle used for that measurement. Without independent
 5. Integrate angle/range output before adding graphics.
 6. Evaluate direction, target movement/removal, different surfaces, scan strategies, continuous operation and first-time user understanding.
 
-Modelling has been planned, not completed. Simulation cannot establish physical sensor accuracy.
+A generated-data mode is now implemented for moving and disappearing targets. Hardware comparisons and formal modelling results remain to be recorded. Simulation cannot establish physical sensor accuracy.
 
 ## Users, accessibility and responsible use
 
@@ -110,7 +111,7 @@ The main identified risk is misleading information: no echo must not mean 'area 
 
 1. Check the actual UNO, servo and BreadVolt supply ratings; measure the selected rail.
 2. Resolve decoupling and mounting details.
-3. Implement stationary ranging before integrating servo movement.
+3. Validate stationary ranging on hardware before testing the integrated sweep.
 4. Record real measurements in LOG.md, clearly distinguishing plans, simulation and hardware results.
 
 ## References and attribution

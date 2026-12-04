@@ -2,6 +2,40 @@
 
 Initial historical entries were reconstructed on 3 December 2026 from the recorded project discussion. They describe design work, not completed hardware experiments. Correct them if actual team progress differs.
 
+## 2026-12-04 - Upload the sonar firmware to the UNO
+
+What was done:
+- Identified the attached board as Arduino UNO R4 WiFi using Arduino CLI and USB product information (VID 2341, PID 1002).
+- Rebuilt the sketch successfully, then uploaded it to the identified UNO through its USB serial interface.
+- Sent STOP and received `#SESSION,STOP` followed by the expected CSV header. This confirms that the new firmware is running and responding to commands.
+- Started the hardware viewer on local port 8766 with CSV recording enabled. Port 8765 was the separate generated-data preview.
+
+Validation boundary:
+- The board is left stopped; no SCAN or RANGE movement command was issued during upload verification.
+- The upload command completed and the expected application responded over serial. The core's uploader pattern does not expose a separate flash readback verification step, so byte-for-byte readback is not claimed.
+- This establishes board communication, not physical sensor accuracy, servo travel, completed wiring or supply stability. Check the assembly before starting stationary ranging.
+
+## 2026-12-04 - Implement the first sonar software
+
+What was done:
+- Added an UNO R4 WiFi sketch for D7 TRIG, D8 ECHO and D9 servo signal. It starts idle and accepts SCAN, RANGE and STOP commands.
+- Added a local Python/browser viewer with serial input, approximate detection plotting, numerical readings, generated-data mode and optional CSV recording.
+- Implemented empty distances for invalid measurements, per-angle invalidation, configurable detection expiry, connection status and session clearing.
+- Added the [code guide](CODE_GUIDE.md) and automated host checks. Existing design documents and diagrams remain available; the earlier spectrum projects were not changed.
+- Installed official Arduino tools in an isolated ignored project folder and pySerial in a project virtual environment.
+
+Software validation:
+- UNO R4 WiFi build passed with Arduino CLI 1.6.0, Arduino Renesas UNO core 1.6.0 and Servo 1.3.0. Program storage: 56,140 / 262,144 bytes. Global RAM: 7,184 / 32,768 bytes.
+- All 11 host tests passed, including fragmented serial records, invalid distances, stale-data removal, board uptime rollover and preservation of existing CSV files.
+- Tested the real pySerial reader against a virtual terminal: initial STOP, SCAN command, fragmented valid reading, missing echo and simulated cable loss all passed. This used no physical sensor.
+- Browser simulation displayed generated readings and acknowledged Stop, Stationary and Start scan. JavaScript syntax check passed.
+
+Limitations and next steps:
+- No physical board was flashed or moved. Ranging accuracy, servo calibration, power behaviour and mounting remain untested.
+- The initial 1000–2000 microsecond servo window limits travel; commanded angles must be calibrated before claiming physical coverage.
+- The 6.5-second point expiry is a provisional setting. Compare it with measured cycle time to evaluate the one-cycle freshness criterion.
+- Review the code, verify actual wiring and supply, then upload to the checked UNO and start with stationary ruler tests. Record hardware measurements separately from simulation.
+
 ## 2026-12-03 - Add the Conceive stage
 
 What was done:
